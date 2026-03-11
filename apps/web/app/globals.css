@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   ShipSafe — Global Styles
+   ============================================ */
+
+:root {
+  --bg-primary: #08080D;
+  --bg-secondary: #0D0D14;
+  --bg-card: #111118;
+  --border: #1A1A2E;
+  --text-primary: #E8E8ED;
+  --text-secondary: #888;
+  --text-muted: #555;
+  --accent-green: #00FF88;
+  --accent-red: #FF3366;
+  --accent-orange: #FFB800;
+  --accent-blue: #3B82F6;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #2A2A4E; }
+
+/* Selection */
+::selection {
+  background: rgba(0, 255, 136, 0.15);
+  color: var(--accent-green);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4); }
+  50% { box-shadow: 0 0 20px 4px rgba(0, 255, 136, 0.15); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Code blocks */
+pre, code {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Mono text utility */
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Button base */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-green), #00CC6A);
+  color: #000;
+  font-weight: 700;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Card base */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}

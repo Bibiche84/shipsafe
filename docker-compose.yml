@@ -1,0 +1,29 @@
+# ============================================
+# ShipSafe — Local Development Stack
+# ============================================
+
+version: "3.8"
+
+services:
+  # PostgreSQL (alternative to Supabase for local dev)
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shipsafe
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./packages/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+
+  # Redis (for BullMQ job queue)
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 100mb --maxmemory-policy allkeys-lru
+
+volumes:
+  postgres_data:

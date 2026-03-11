@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm --filter web tsc --noEmit 2>&1 | head -50)",
+      "Bash(npx tsc:*)",
+      "Bash(ls /Users/moha/Downloads/shipsafe/apps/web/ && cat /Users/moha/Downloads/shipsafe/packages/shared/src/index.ts 2>/dev/null || find /Users/moha/Downloads/shipsafe/packages/shared -name \"*.ts\" | xargs ls -la)",
+      "Bash(ls /Users/moha/Downloads/shipsafe/.env* 2>/dev/null || echo \"no env files\")"
+    ]
+  }
+}
